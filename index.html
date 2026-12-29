@@ -57,7 +57,7 @@
       .hero-photo-frame { width: clamp(136px, 44vw, 188px); }
     }
   </style>
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
@@ -79,30 +79,6 @@
       </nav>
 
       <div class="header-actions">
-        <div class="font-controls" role="group" aria-label="التحكم في حجم الخط">
-          <button
-            type="button"
-            id="fontDecrease"
-            class="font-btn"
-            aria-label="تصغير الخط"
-            title="تصغير الخط"
-          >أ-</button>
-          <button
-            type="button"
-            id="fontReset"
-            class="font-btn font-reset"
-            aria-label="إعادة حجم الخط للوضع الطبيعي"
-            title="إعادة حجم الخط (100%)"
-          >100%</button>
-          <button
-            type="button"
-            id="fontIncrease"
-            class="font-btn"
-            aria-label="تكبير الخط"
-            title="تكبير الخط"
-          >أ+</button>
-        </div>
-
         <button
           type="button"
           id="themeToggle"
@@ -518,6 +494,50 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=5"></script>
+  <!-- Floating Font Size Button -->
+  <div id="fontWidget" class="font-widget">
+    <div id="fontPanel" class="font-panel" role="dialog" aria-label="التحكم في حجم الخط" hidden>
+      <div class="font-panel-head">
+        <div class="font-panel-title">
+          <span>حجم الخط</span>
+          <span id="fontValueBadge" class="font-panel-value" dir="ltr">100%</span>
+        </div>
+        <button type="button" id="fontCloseBtn" class="font-close" aria-label="إغلاق">×</button>
+      </div>
+      <div class="font-slider-row">
+        <span class="font-slider-label" aria-hidden="true">أ</span>
+        <input
+          type="range"
+          id="fontSlider"
+          class="font-slider"
+          min="80"
+          max="140"
+          step="5"
+          value="100"
+          aria-label="شريط تغيير حجم الخط"
+        />
+        <span class="font-slider-label font-slider-label-lg" aria-hidden="true">أ</span>
+      </div>
+      <div class="font-panel-actions">
+        <button type="button" id="fontDecrease" class="font-action-btn">أ- تصغير</button>
+        <button type="button" id="fontReset" class="font-action-btn font-action-reset">100%</button>
+        <button type="button" id="fontIncrease" class="font-action-btn">أ+ تكبير</button>
+      </div>
+    </div>
+
+    <button
+      type="button"
+      id="fontWidgetToggle"
+      class="font-fab"
+      aria-expanded="false"
+      aria-controls="fontPanel"
+      aria-label="فتح التحكم في حجم الخط"
+    >
+      <span class="font-fab-icon" aria-hidden="true">أ</span>
+      <span>حجم الخط</span>
+    </button>
+  </div>
+
+  <script src="script.js?v=6"></script>
 </body>
 </html>

@@ -100,40 +100,6 @@
     .brand-name { font-size: 1rem; white-space: nowrap; }
 
     .header-actions { display: flex; align-items: center; gap: 10px; }
-    .font-controls {
-      display: inline-flex;
-      align-items: center;
-      border: 1.5px solid var(--border);
-      border-radius: 999px;
-      background: var(--surface);
-      overflow: hidden;
-    }
-    .font-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 36px;
-      min-width: 36px;
-      padding: 0 9px;
-      border: none;
-      background: transparent;
-      color: var(--fg);
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1;
-      white-space: nowrap;
-      transition: background-color var(--transition), color var(--transition), opacity var(--transition);
-    }
-    .font-btn:hover:not(:disabled) { background: var(--accent-soft); color: var(--accent); }
-    .font-btn:disabled { opacity: 0.35; cursor: not-allowed; }
-    .font-reset {
-      min-width: 44px;
-      padding: 0 8px;
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      font-size: 11.5px;
-      color: var(--muted);
-      border-inline: 1px solid var(--border);
-    }
 
     .theme-toggle {
       display: inline-flex;
@@ -242,7 +208,7 @@
     .btn-secondary { background: var(--bg); color: var(--fg); }
     .btn-secondary:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .site-footer { border-top: 1px solid var(--border); padding: 26px 0 36px; }
+    .site-footer { border-top: 1px solid var(--border); padding: 26px 0 92px; }
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
@@ -254,25 +220,106 @@
     }
     .footer-inner p { margin: 0; }
 
+    .font-widget {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 160;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .font-fab {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      height: 46px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--accent);
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px -10px rgba(15, 23, 42, 0.45);
+      transition: background-color var(--transition), transform 140ms ease;
+    }
+    .font-fab:hover { background: var(--btn-primary-hover); border-color: var(--btn-primary-hover); transform: translateY(-2px); }
+    .font-fab-icon {
+      display: inline-grid;
+      place-items: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .font-panel {
+      width: min(296px, calc(100vw - 32px));
+      padding: 16px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--fg);
+      box-shadow: 0 18px 42px -16px rgba(15, 23, 42, 0.4);
+    }
+    .font-panel[hidden] { display: none; }
+    .font-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .font-panel-title { font-size: 15px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; }
+    .font-panel-value {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+    }
+    .font-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 18px;
+      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+    }
+    .font-slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .font-slider-label { font-size: 13px; font-weight: 700; color: var(--muted); }
+    .font-slider-label-lg { font-size: 17px; }
+    .font-slider { flex: 1; accent-color: var(--accent); cursor: pointer; }
+    .font-panel-actions { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; }
+    .font-action-btn {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--fg);
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .font-action-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .font-action-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .font-action-reset { font-size: 12.5px; font-weight: 600; }
+
     @media (max-width: 640px) {
       .container { width: calc(100% - 28px); }
       .header-inner { min-height: 64px; gap: 10px; }
-      .header-actions { gap: 8px; }
       .brand-name { display: none; }
-      .font-btn { min-width: 34px; padding: 0 7px; font-size: 12.5px; }
-      .font-reset { min-width: 40px; font-size: 11px; }
       .theme-toggle { padding: 8px 12px; font-size: 12.5px; }
       .error-card { padding: 32px 20px; }
       .footer-inner { flex-direction: column; align-items: flex-start; gap: 6px; }
     }
     @media (max-width: 480px) {
-      .theme-toggle { width: 38px; height: 38px; padding: 0; justify-content: center; }
-      .theme-toggle #themeLabel { display: none; }
       .error-actions .btn { flex: 1 1 100%; width: 100%; }
-    }
-    @media (max-width: 360px) {
-      .font-reset { display: none; }
-      .font-btn:first-child { border-inline-end: 1px solid var(--border); }
     }
   </style>
 </head>
@@ -285,12 +332,6 @@
       </a>
 
       <div class="header-actions">
-        <div class="font-controls" role="group" aria-label="التحكم في حجم الخط">
-          <button type="button" id="fontDecrease" class="font-btn" aria-label="تصغير الخط" title="تصغير الخط">أ-</button>
-          <button type="button" id="fontReset" class="font-btn font-reset" aria-label="إعادة حجم الخط للوضع الطبيعي" title="إعادة حجم الخط (100%)">100%</button>
-          <button type="button" id="fontIncrease" class="font-btn" aria-label="تكبير الخط" title="تكبير الخط">أ+</button>
-        </div>
-
         <button
           type="button"
           id="themeToggle"
@@ -357,6 +398,33 @@
     </div>
   </footer>
 
+  <!-- Floating Font Size Button -->
+  <div id="fontWidget" class="font-widget">
+    <div id="fontPanel" class="font-panel" role="dialog" aria-label="التحكم في حجم الخط" hidden>
+      <div class="font-panel-head">
+        <div class="font-panel-title">
+          <span>حجم الخط</span>
+          <span id="fontValueBadge" class="font-panel-value" dir="ltr">100%</span>
+        </div>
+        <button type="button" id="fontCloseBtn" class="font-close" aria-label="إغلاق">×</button>
+      </div>
+      <div class="font-slider-row">
+        <span class="font-slider-label" aria-hidden="true">أ</span>
+        <input type="range" id="fontSlider" class="font-slider" min="80" max="140" step="5" value="100" aria-label="شريط تغيير حجم الخط" />
+        <span class="font-slider-label font-slider-label-lg" aria-hidden="true">أ</span>
+      </div>
+      <div class="font-panel-actions">
+        <button type="button" id="fontDecrease" class="font-action-btn">أ- تصغير</button>
+        <button type="button" id="fontReset" class="font-action-btn font-action-reset">100%</button>
+        <button type="button" id="fontIncrease" class="font-action-btn">أ+ تكبير</button>
+      </div>
+    </div>
+    <button type="button" id="fontWidgetToggle" class="font-fab" aria-expanded="false" aria-controls="fontPanel" aria-label="فتح التحكم في حجم الخط">
+      <span class="font-fab-icon" aria-hidden="true">أ</span>
+      <span>حجم الخط</span>
+    </button>
+  </div>
+
   <script>
     (function () {
       const root = document.documentElement;
@@ -390,35 +458,54 @@
         });
       }
 
-      // Font size scaling shared across all pages
+      // Font size control button + slider popover shared across all pages
       const FONT_SCALE_KEY = "ahmed-cv-font-scale";
-      const FONT_STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+      const MIN_PCT = 80;
+      const MAX_PCT = 140;
+      const STEP_PCT = 5;
+      const fWidget = document.getElementById("fontWidget");
+      const fToggle = document.getElementById("fontWidgetToggle");
+      const fPanel = document.getElementById("fontPanel");
+      const fClose = document.getElementById("fontCloseBtn");
+      const fSlider = document.getElementById("fontSlider");
+      const fBadge = document.getElementById("fontValueBadge");
       const fDec = document.getElementById("fontDecrease");
       const fRes = document.getElementById("fontReset");
       const fInc = document.getElementById("fontIncrease");
-      let fIdx = 2;
+      let curPct = 100;
 
-      function applyFontScale(idx) {
-        fIdx = Math.max(0, Math.min(FONT_STEPS.length - 1, idx));
-        const scale = FONT_STEPS[fIdx];
-        const pct = Math.round(scale * 100) + "%";
-        root.style.setProperty("--font-scale", String(scale));
-        if (fRes) fRes.textContent = pct;
-        if (fDec) fDec.disabled = fIdx === 0;
-        if (fInc) fInc.disabled = fIdx === FONT_STEPS.length - 1;
-        try { localStorage.setItem(FONT_SCALE_KEY, String(scale)); } catch (_) {}
+      function applyFontPct(pct) {
+        curPct = Math.max(MIN_PCT, Math.min(MAX_PCT, Math.round(pct / STEP_PCT) * STEP_PCT));
+        root.style.setProperty("--font-scale", String(curPct / 100));
+        if (fSlider) fSlider.value = String(curPct);
+        if (fBadge) fBadge.textContent = curPct + "%";
+        if (fDec) fDec.disabled = curPct <= MIN_PCT;
+        if (fInc) fInc.disabled = curPct >= MAX_PCT;
+        try { localStorage.setItem(FONT_SCALE_KEY, String(curPct)); } catch (_) {}
       }
-
+      function setPanelOpen(open) {
+        if (!fPanel || !fToggle) return;
+        fPanel.hidden = !open;
+        fToggle.setAttribute("aria-expanded", String(open));
+      }
       try {
-        const sScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "1");
-        const mIdx = FONT_STEPS.findIndex((st) => Math.abs(st - sScale) < 0.01);
-        if (mIdx !== -1) fIdx = mIdx;
+        const raw = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "100");
+        if (!Number.isNaN(raw)) curPct = raw <= 3 ? Math.round(raw * 100) : Math.round(raw);
       } catch (_) {}
-      applyFontScale(fIdx);
+      applyFontPct(curPct);
 
-      if (fDec) fDec.addEventListener("click", () => applyFontScale(fIdx - 1));
-      if (fInc) fInc.addEventListener("click", () => applyFontScale(fIdx + 1));
-      if (fRes) fRes.addEventListener("click", () => applyFontScale(2));
+      if (fToggle && fPanel) fToggle.addEventListener("click", () => setPanelOpen(fPanel.hidden));
+      if (fClose) fClose.addEventListener("click", () => setPanelOpen(false));
+      if (fSlider) fSlider.addEventListener("input", () => applyFontPct(Number(fSlider.value)));
+      if (fDec) fDec.addEventListener("click", () => applyFontPct(curPct - STEP_PCT));
+      if (fInc) fInc.addEventListener("click", () => applyFontPct(curPct + STEP_PCT));
+      if (fRes) fRes.addEventListener("click", () => applyFontPct(100));
+      document.addEventListener("click", (e) => {
+        if (fPanel && !fPanel.hidden && fWidget && !fWidget.contains(e.target)) setPanelOpen(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && fPanel && !fPanel.hidden) { setPanelOpen(false); if (fToggle) fToggle.focus(); }
+      });
 
       // Detect admin-like paths and show the tailored admin access error
       const path = (window.location.pathname || "").toLowerCase();

@@ -13,13 +13,22 @@
 
   const STORAGE_KEY = "ahmed-cv-theme";
   const FONT_SCALE_KEY = "ahmed-cv-font-scale";
-  const FONT_STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  const MIN_PERCENT = 80;
+  const MAX_PERCENT = 140;
+  const STEP_PERCENT = 5;
+
+  const fontWidget = document.getElementById("fontWidget");
+  const fontWidgetToggle = document.getElementById("fontWidgetToggle");
+  const fontPanel = document.getElementById("fontPanel");
+  const fontCloseBtn = document.getElementById("fontCloseBtn");
+  const fontSlider = document.getElementById("fontSlider");
+  const fontValueBadge = document.getElementById("fontValueBadge");
   const fontDecreaseBtn = document.getElementById("fontDecrease");
   const fontResetBtn = document.getElementById("fontReset");
   const fontIncreaseBtn = document.getElementById("fontIncrease");
   const themeColorMeta = document.getElementById("themeColorMeta");
   let toastTimer;
-  let currentFontIndex = 2; // 100% default
+  let currentPercent = 100;
 
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
@@ -66,7 +75,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.hidden = true;
-    }, 2400);
+    }, 2200);
   }
 
   // Always default to white background / black text unless user previously inverted it
@@ -89,61 +98,97 @@
     invertBottomBtn.addEventListener("click", toggleTheme);
   }
 
-  function applyFontScale(index, notify) {
-    const safeIndex = Math.max(0, Math.min(FONT_STEPS.length - 1, index));
-    currentFontIndex = safeIndex;
-    const scale = FONT_STEPS[safeIndex];
-    const percent = Math.round(scale * 100) + "%";
+  // Font size control button + slider popover
+  function applyFontPercent(percent, notify) {
+    const clamped = Math.max(MIN_PERCENT, Math.min(MAX_PERCENT, Math.round(percent / STEP_PERCENT) * STEP_PERCENT));
+    currentPercent = clamped;
+    const scale = clamped / 100;
 
     root.style.setProperty("--font-scale", String(scale));
 
-    if (fontResetBtn) {
-      fontResetBtn.textContent = percent;
-      fontResetBtn.setAttribute("aria-label", "حجم الخط الحالي " + percent + " — اضغط لإعادة الوضع الطبيعي");
+    if (fontSlider) {
+      fontSlider.value = String(clamped);
     }
-
+    if (fontValueBadge) {
+      fontValueBadge.textContent = clamped + "%";
+    }
     if (fontDecreaseBtn) {
-      fontDecreaseBtn.disabled = safeIndex === 0;
+      fontDecreaseBtn.disabled = clamped <= MIN_PERCENT;
     }
-
     if (fontIncreaseBtn) {
-      fontIncreaseBtn.disabled = safeIndex === FONT_STEPS.length - 1;
+      fontIncreaseBtn.disabled = clamped >= MAX_PERCENT;
     }
 
     try {
-      localStorage.setItem(FONT_SCALE_KEY, String(scale));
+      localStorage.setItem(FONT_SCALE_KEY, String(clamped));
     } catch (_) {
       // Ignore storage restrictions
     }
 
     if (notify) {
-      showToast("حجم الخط: " + percent);
+      showToast("حجم الخط: " + clamped + "%");
     }
   }
 
-  let initialFontIndex = 2;
+  function setFontPanelOpen(isOpen) {
+    if (!fontPanel || !fontWidgetToggle) return;
+    fontPanel.hidden = !isOpen;
+    fontWidgetToggle.setAttribute("aria-expanded", String(isOpen));
+  }
+
+  let savedPercent = 100;
   try {
-    const savedScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "1");
-    const matchedIndex = FONT_STEPS.findIndex((step) => Math.abs(step - savedScale) < 0.01);
-    if (matchedIndex !== -1) {
-      initialFontIndex = matchedIndex;
+    const raw = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "100");
+    if (!Number.isNaN(raw)) {
+      savedPercent = raw <= 3 ? Math.round(raw * 100) : Math.round(raw);
     }
   } catch (_) {
-    initialFontIndex = 2;
+    savedPercent = 100;
   }
-  applyFontScale(initialFontIndex, false);
+  applyFontPercent(savedPercent, false);
+
+  if (fontWidgetToggle && fontPanel) {
+    fontWidgetToggle.addEventListener("click", () => {
+      setFontPanelOpen(fontPanel.hidden);
+    });
+  }
+
+  if (fontCloseBtn) {
+    fontCloseBtn.addEventListener("click", () => setFontPanelOpen(false));
+  }
+
+  if (fontSlider) {
+    fontSlider.addEventListener("input", () => {
+      applyFontPercent(Number(fontSlider.value), false);
+    });
+  }
 
   if (fontDecreaseBtn) {
-    fontDecreaseBtn.addEventListener("click", () => applyFontScale(currentFontIndex - 1, true));
+    fontDecreaseBtn.addEventListener("click", () => applyFontPercent(currentPercent - STEP_PERCENT, true));
   }
 
   if (fontIncreaseBtn) {
-    fontIncreaseBtn.addEventListener("click", () => applyFontScale(currentFontIndex + 1, true));
+    fontIncreaseBtn.addEventListener("click", () => applyFontPercent(currentPercent + STEP_PERCENT, true));
   }
 
   if (fontResetBtn) {
-    fontResetBtn.addEventListener("click", () => applyFontScale(2, true));
+    fontResetBtn.addEventListener("click", () => applyFontPercent(100, true));
   }
+
+  // Close font panel when clicking outside or pressing Escape
+  document.addEventListener("click", (event) => {
+    if (!fontPanel || fontPanel.hidden || !fontWidget) return;
+    if (!fontWidget.contains(event.target)) {
+      setFontPanelOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && fontPanel && !fontPanel.hidden) {
+      setFontPanelOpen(false);
+      if (fontWidgetToggle) fontWidgetToggle.focus();
+    }
+  });
 
   // Mobile navigation
   if (menuToggle && mobileNav) {
@@ -164,6 +209,7 @@
   // Print / Save as PDF
   if (printBtn) {
     printBtn.addEventListener("click", () => {
+      setFontPanelOpen(false);
       window.print();
     });
   }
