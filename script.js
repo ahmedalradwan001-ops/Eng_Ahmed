@@ -12,8 +12,14 @@
   const yearEl = document.getElementById("year");
 
   const STORAGE_KEY = "ahmed-cv-theme";
+  const FONT_SCALE_KEY = "ahmed-cv-font-scale";
+  const FONT_STEPS = [0.85, 0.92, 1, 1.1, 1.2, 1.3];
+  const fontDecreaseBtn = document.getElementById("fontDecrease");
+  const fontResetBtn = document.getElementById("fontReset");
+  const fontIncreaseBtn = document.getElementById("fontIncrease");
   const themeColorMeta = document.getElementById("themeColorMeta");
   let toastTimer;
+  let currentFontIndex = 2; // 100% default
 
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
@@ -81,6 +87,62 @@
 
   if (invertBottomBtn) {
     invertBottomBtn.addEventListener("click", toggleTheme);
+  }
+
+  function applyFontScale(index, notify) {
+    const safeIndex = Math.max(0, Math.min(FONT_STEPS.length - 1, index));
+    currentFontIndex = safeIndex;
+    const scale = FONT_STEPS[safeIndex];
+    const percent = Math.round(scale * 100) + "%";
+
+    root.style.setProperty("--font-scale", String(scale));
+
+    if (fontResetBtn) {
+      fontResetBtn.textContent = percent;
+      fontResetBtn.setAttribute("aria-label", "حجم الخط الحالي " + percent + " — اضغط لإعادة الوضع الطبيعي");
+    }
+
+    if (fontDecreaseBtn) {
+      fontDecreaseBtn.disabled = safeIndex === 0;
+    }
+
+    if (fontIncreaseBtn) {
+      fontIncreaseBtn.disabled = safeIndex === FONT_STEPS.length - 1;
+    }
+
+    try {
+      localStorage.setItem(FONT_SCALE_KEY, String(scale));
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+
+    if (notify) {
+      showToast("حجم الخط: " + percent);
+    }
+  }
+
+  let initialFontIndex = 2;
+  try {
+    const savedScale = parseFloat(localStorage.getItem(FONT_SCALE_KEY) || "1");
+    const matchedIndex = FONT_STEPS.findIndex((step) => Math.abs(step - savedScale) < 0.01);
+    if (matchedIndex !== -1) {
+      initialFontIndex = matchedIndex;
+    }
+  } catch (_) {
+    initialFontIndex = 2;
+  }
+  applyFontScale(initialFontIndex, false);
+
+  if (fontDecreaseBtn) {
+    fontDecreaseBtn.addEventListener("click", () => applyFontScale(currentFontIndex - 1, true));
+  }
+
+  if (fontIncreaseBtn) {
+    fontIncreaseBtn.addEventListener("click", () => applyFontScale(currentFontIndex + 1, true));
+  }
+
+  if (fontResetBtn) {
+    fontResetBtn.addEventListener("click", () => applyFontScale(2, true));
   }
 
   // Mobile navigation
