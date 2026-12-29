@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#ffffff" id="themeColorMeta" />
+  <meta name="description" content="الموقع الشخصي والسيرة الذاتية لأحمد عبد الرازق أبو المكارم — مهندس ميكانيكا، 19 سنة." />
+  <title>أحمد عبد الرازق أبو المكارم | مهندس ميكانيكا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="العودة للأعلى">
+        <span class="brand-mark" aria-hidden="true">أ.م</span>
+        <span class="brand-name">أحمد أبو المكارم</span>
+      </a>
+
+      <nav class="site-nav" aria-label="التنقل الرئيسي">
+        <a href="#about">نبذة</a>
+        <a href="#strengths">السمات</a>
+        <a href="#subjects">المواد المفضلة</a>
+        <a href="#circle">المقرّبون</a>
+        <a href="#contact">التواصل</a>
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          id="themeToggle"
+          class="theme-toggle"
+          aria-pressed="false"
+          aria-label="عكس الألوان بين الأبيض والأسود"
+          title="عكس الألوان"
+        >
+          <span class="toggle-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"></path>
+            </svg>
+          </span>
+          <span class="toggle-label" id="themeLabel">عكس الألوان</span>
+        </button>
+
+        <button
+          type="button"
+          id="menuToggle"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+          aria-label="فتح القائمة"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileNav" class="mobile-nav" hidden>
+      <a href="#about">نبذة شخصية</a>
+      <a href="#strengths">السمات والالتزام</a>
+      <a href="#subjects">المواد المفضلة</a>
+      <a href="#circle">العائلة والأصدقاء</a>
+      <a href="#contact">التواصل والسيرة الذاتية</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>السيرة الذاتية الشخصية • 2026</span>
+          </div>
+
+          <h1 class="hero-title">
+            أحمد عبد الرازق<br />
+            <span class="hero-title-accent">أبو المكارم</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            مهندس ميكانيكا شاب أبلغ من العمر 19 عامًا، أؤمن بالانضباط والدقة،
+            وأتميز بالقدرة على العمل تحت الضغط والوفاء بالوعود، مع شغف واضح
+            بالرياضيات واللغة الإنجليزية.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" id="printBtn" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>طباعة / حفظ كـ PDF</span>
+            </button>
+            <a href="#about" class="btn btn-secondary">استعراض البيانات</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="ملخص سريع">
+          <div class="hero-card-header">
+            <span>بطاقة التعريف</span>
+            <span class="mono-id">CV-01</span>
+          </div>
+          <dl class="quick-facts">
+            <div>
+              <dt>الاسم الكامل</dt>
+              <dd>أحمد عبد الرازق أبو المكارم</dd>
+            </div>
+            <div>
+              <dt>المجال</dt>
+              <dd>مهندس ميكانيكا</dd>
+            </div>
+            <div>
+              <dt>العمر</dt>
+              <dd>19 سنة</dd>
+            </div>
+            <div>
+              <dt>الحالة الاجتماعية</dt>
+              <dd>أعزب</dd>
+            </div>
+          </dl>
+          <div class="hero-card-footer">
+            <span>اضغط زر <strong>عكس الألوان</strong> بالأعلى لتبديل التصميم</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Personal Info / About -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01</span>
+          <div>
+            <h2 class="section-title">نبذة شخصية</h2>
+            <p class="section-desc">
+              تعريف مختصر وواضح مناسب للإرفاق في السيرة الذاتية.
+            </p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              اسمي <strong>أحمد عبد الرازق أبو المكارم</strong>، مهندس ميكانيكا
+              أبلغ من العمر <strong>19 سنة</strong> وأعزب. أسعى دائمًا لتقديم
+              عمل منظم ودقيق يعكس الالتزام والمسؤولية، سواء في التعلم أو في
+              إنجاز المهام العملية.
+            </p>
+            <p>
+              أعتمد على التفكير التحليلي الذي عززته دراستي للرياضيات
+              (الماث)، بالإضافة إلى إتقان اللغة الإنجليزية التي تفتح آفاق
+              البحث العلمي ومواكبة أحدث التطورات في مجال الهندسة الميكانيكية.
+            </p>
+          </div>
+
+          <div class="facts-panel">
+            <div class="fact-row">
+              <span class="fact-label">المسمى</span>
+              <span class="fact-value">مهندس ميكانيكا</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">العمر</span>
+              <span class="fact-value">19 عامًا</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">الحالة الاجتماعية</span>
+              <span class="fact-value">أعزب</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">أبرز الصفات</span>
+              <span class="fact-value">العمل تحت ضغط • الوفاء بالوعد</span>
+            </div>
+            <div class="fact-row">
+              <span class="fact-label">أفضل المواد</span>
+              <span class="fact-value">الرياضيات • اللغة الإنجليزية</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Strengths -->
+    <section id="strengths" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02</span>
+          <div>
+            <h2 class="section-title">السمات الشخصية والمهنية</h2>
+            <p class="section-desc">
+              القيم العملية التي ألتزم بها في كل مسؤولية ومشروع.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-number">01</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </span>
+            </div>
+            <h3 class="card-title">العمل تحت الضغط</h3>
+            <p class="card-body">
+              أحافظ على الهدوء والتركيز عند ازدحام المهام وضيق الوقت، وأعمل
+              بخطوات منظمة للوصول إلى أفضل نتيجة ممكنة دون تسرّع أو تراجع في
+              الجودة.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-number">02</span>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+            </div>
+            <h3 class="card-title">الوفاء بالوعد</h3>
+            <p class="card-body">
+              المصداقية والالتزام بالمواعيد والاتفاقات أساس تعاملي مع الآخرين؛
+              عندما ألتزم بمهمة أو وعد، أحرص على إتمامه بأمانة ودقة كاملة.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Favorite Subjects -->
+    <section id="subjects" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03</span>
+          <div>
+            <h2 class="section-title">أفضل المواد الدراسية</h2>
+            <p class="section-desc">
+              الركائز العلمية المفضلة لدي والتي تدعم مساري في الهندسة الميكانيكية.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2">
+          <article class="card card-featured">
+            <div class="card-top">
+              <span class="tag">MATH</span>
+              <span class="symbol" aria-hidden="true">∑</span>
+            </div>
+            <h3 class="card-title">الرياضيات (الماث)</h3>
+            <p class="card-body">
+              مادتي المفضلة الأولى؛ أستمتع بحل المسائل والمنطق الرياضي وبناء
+              النماذج الحسابية التي تمثل حجر الأساس في التصميم والتحليل
+              الهندسي الميكانيكي.
+            </p>
+          </article>
+
+          <article class="card card-featured">
+            <div class="card-top">
+              <span class="tag">ENGLISH</span>
+              <span class="symbol" aria-hidden="true">Aa</span>
+            </div>
+            <h3 class="card-title">اللغة الإنجليزية (الإنجلش)</h3>
+            <p class="card-body">
+              أداة أساسية للتواصل والاطلاع على المراجع العالمية والكتالوجات
+              والأبحاث الهندسية الحديثة، وتطوير المهارات المهنية على مستوى أوسع.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Family & Friends -->
+    <section id="circle" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">04</span>
+          <div>
+            <h2 class="section-title">العائلة والأصدقاء المقرّبون</h2>
+            <p class="section-desc">
+              أشخاص أعتز بوجودهم ودعمهم في حياتي الشخصية.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2">
+          <article class="person-card">
+            <div class="avatar" aria-hidden="true">م</div>
+            <div class="person-info">
+              <span class="person-role">ابن عم</span>
+              <h3 class="person-name">مصطفى أحمد أبو المكارم</h3>
+              <p class="person-desc">
+                طالب في الثانوية العامة — أتمنى له كل التوفيق والنجاح في
+                مسيرته الدراسية القادمة.
+              </p>
+              <a class="person-phone" href="tel:01100711646" dir="ltr">01100711646</a>
+            </div>
+          </article>
+
+          <article class="person-card">
+            <div class="avatar" aria-hidden="true">ع</div>
+            <div class="person-info">
+              <span class="person-role">صديق مقرّب</span>
+              <h3 class="person-name">عمر أشرف</h3>
+              <p class="person-desc">
+                لاعب ملاكمة (بوكسينج) — يجمع بين الروح الرياضية والإصرار
+                والانضباط داخل الحلبة وخارجها.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / CV Ready Section -->
+    <section id="contact" class="section section-bordered">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">05</span>
+          <div>
+            <h2 class="section-title">التواصل ومشاركة السيرة الذاتية</h2>
+            <p class="section-desc">
+              للتواصل المباشر عبر الهاتف، أو لحفظ ومشاركة رابط السيرة الذاتية.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards-grid cards-grid-2 contact-cards">
+          <article class="contact-card">
+            <div class="contact-card-head">
+              <div>
+                <span class="person-role">صاحب الموقع • للتواصل الرئيسي</span>
+                <h3 class="contact-name">أحمد عبد الرازق أبو المكارم</h3>
+              </div>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+            </div>
+            <a class="phone-number" href="tel:01039091652" dir="ltr">01039091652</a>
+            <div class="contact-card-actions">
+              <a class="btn btn-primary btn-sm" href="tel:01039091652">اتصال مباشر</a>
+              <button type="button" class="btn btn-secondary btn-sm copy-phone-btn" data-phone="01039091652">
+                نسخ الرقم
+              </button>
+            </div>
+          </article>
+
+          <article class="contact-card">
+            <div class="contact-card-head">
+              <div>
+                <span class="person-role">ابن العم • للتواصل</span>
+                <h3 class="contact-name">مصطفى أحمد أبو المكارم</h3>
+              </div>
+              <span class="card-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+            </div>
+            <a class="phone-number" href="tel:01100711646" dir="ltr">01100711646</a>
+            <div class="contact-card-actions">
+              <a class="btn btn-primary btn-sm" href="tel:01100711646">اتصال مباشر</a>
+              <button type="button" class="btn btn-secondary btn-sm copy-phone-btn" data-phone="01100711646">
+                نسخ الرقم
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <div class="contact-box">
+          <div class="contact-text">
+            <h3 class="contact-share-title">حفظ ومشاركة الموقع</h3>
+            <p class="section-desc">
+              يمكنك استخدام زر الطباعة لحفظ الصفحة كملف PDF، أو نسخ رابط
+              الموقع وإرفاقه مباشرة في سيرتك الذاتية.
+            </p>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" id="copyLinkBtn" class="btn btn-primary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyLinkText">نسخ رابط الموقع</span>
+            </button>
+            <button type="button" id="invertBottomBtn" class="btn btn-secondary">
+              عكس ألوان الصفحة
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> أحمد عبد الرازق أبو المكارم — جميع الحقوق محفوظة.</p>
+      <p class="footer-note">تصميم متناسق يدعم الوضع الفاتح والداكن ومتوافق مع التليفون</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
