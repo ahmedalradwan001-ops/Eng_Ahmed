@@ -338,13 +338,13 @@
       // Detect admin-like paths and show the tailored admin access error
       const path = (window.location.pathname || "").toLowerCase();
       if (/admin|dashboard|wp-admin|cpanel|panel|login|secret/.test(path)) {
-        document.title = "خطأ 403 — غير مصرح بالدخول | أحمد عبد الرازق أبو المكارم";
+        document.title = "خطأ 404 — صفحة الأدمن غير متاحة | أحمد عبد الرازق أبو المكارم";
         const badge = document.getElementById("errorBadge");
         const code = document.getElementById("errorCode");
         const title = document.getElementById("errorTitle");
         const desc = document.getElementById("errorDesc");
         if (badge) badge.textContent = "تنبيه • صفحة الإدارة غير متاحة";
-        if (code) code.textContent = "403";
+        if (code) code.textContent = "404";
         if (title) title.textContent = "خطأ: لا يمكن الدخول إلى صفحة الأدمن";
         if (desc) desc.textContent = "عذرًا، هذه الصفحة غير متاحة للزوار ولا توجد لوحة تحكم مفتوحة على هذا الرابط. يمكنك الرجوع إلى الصفحة الرئيسية للموقع بسهولة.";
       }
