@@ -12,7 +12,52 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Critical responsive safeguard for images across all devices */
+    img { max-width: 100%; height: auto; }
+    .hero-inner > * { min-width: 0; }
+    .hero-photo-frame {
+      width: clamp(160px, 18vw, 224px);
+      aspect-ratio: 1 / 1;
+      margin: 0 auto 20px;
+      padding: 3px;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1d4ed8, #0f766e);
+    }
+    .hero-photo-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 19px;
+      overflow: hidden;
+    }
+    .hero-photo,
+    .contact-avatar-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.07);
+      transform-origin: 30% 10%;
+    }
+    .contact-identity { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .contact-avatar {
+      flex: 0 0 56px;
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    @media (max-width: 900px) {
+      .hero-card { max-width: 480px; width: 100%; margin-inline: auto; }
+      .hero-photo-frame { width: clamp(155px, 34vw, 210px); }
+    }
+    @media (max-width: 640px) {
+      .hero-photo-frame { width: clamp(136px, 44vw, 188px); }
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <a class="skip-link" href="#main">انتقل إلى المحتوى الرئيسي</a>
@@ -121,6 +166,10 @@
                 src="ahmed.jpg"
                 alt="صورة أحمد عبد الرازق أبو المكارم"
                 class="hero-photo"
+                width="224"
+                height="224"
+                loading="eager"
+                decoding="async"
               />
             </div>
           </figure>
@@ -361,6 +410,10 @@
                     src="ahmed.jpg"
                     alt=""
                     class="contact-avatar-img"
+                    width="56"
+                    height="56"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div>
@@ -441,6 +494,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
