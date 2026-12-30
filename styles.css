@@ -6,8 +6,11 @@
 :root {
   --font-scale: 1;
   --bg: #ffffff;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-header: rgba(255, 255, 255, 0.88);
   --fg: #0f172a;
   --surface: #f4f7fb;
+  --surface-card: rgba(244, 247, 251, 0.92);
   --surface-strong: #e8eef6;
   --muted: #475569;
   --border: #d5dfec;
@@ -18,7 +21,13 @@
   --accent-2: #0f766e;
   --accent-2-soft: #f0fdfa;
   --accent-fg: #ffffff;
-  --grid-line: rgba(29, 78, 216, 0.07);
+  --grid-line: rgba(29, 78, 216, 0.065);
+  --grid-minor: rgba(29, 78, 216, 0.032);
+  --grid-major: rgba(29, 78, 216, 0.075);
+  --blueprint-stroke: rgba(29, 78, 216, 0.14);
+  --blueprint-stroke-2: rgba(15, 118, 110, 0.13);
+  --blueprint-fill: rgba(29, 78, 216, 0.035);
+  --blueprint-fill-2: rgba(15, 118, 110, 0.035);
   --btn-primary-bg: #1d4ed8;
   --btn-primary-hover: #1e40af;
   --btn-primary-fg: #ffffff;
@@ -31,8 +40,11 @@
 
 html[data-theme="dark"] {
   --bg: #0b1120;
+  --bg-card: rgba(11, 17, 32, 0.88);
+  --bg-header: rgba(11, 17, 32, 0.84);
   --fg: #f8fafc;
   --surface: #111b2e;
+  --surface-card: rgba(17, 27, 46, 0.88);
   --surface-strong: #182640;
   --muted: #b8c6d9;
   --border: #243552;
@@ -43,7 +55,13 @@ html[data-theme="dark"] {
   --accent-2: #2dd4bf;
   --accent-2-soft: rgba(45, 212, 191, 0.14);
   --accent-fg: #0b1120;
-  --grid-line: rgba(96, 165, 250, 0.08);
+  --grid-line: rgba(96, 165, 250, 0.075);
+  --grid-minor: rgba(96, 165, 250, 0.036);
+  --grid-major: rgba(96, 165, 250, 0.09);
+  --blueprint-stroke: rgba(96, 165, 250, 0.17);
+  --blueprint-stroke-2: rgba(45, 212, 191, 0.15);
+  --blueprint-fill: rgba(96, 165, 250, 0.045);
+  --blueprint-fill-2: rgba(45, 212, 191, 0.04);
   --btn-primary-bg: #3b82f6;
   --btn-primary-hover: #2563eb;
   --btn-primary-fg: #ffffff;
@@ -80,6 +98,156 @@ body {
   transition: background-color var(--transition), color var(--transition);
   overflow-x: hidden;
 }
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mechanical Engineering Blueprint Background */
+.mech-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background-image:
+    radial-gradient(ellipse 55% 48% at 88% 12%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 52% 46% at 10% 88%, var(--accent-2-soft), transparent 72%),
+    linear-gradient(to left, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to left, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: auto, auto, 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
+.mech-svg {
+  position: absolute;
+  display: block;
+  overflow: visible;
+}
+
+.mech-gears-bl {
+  left: -72px;
+  bottom: -64px;
+  width: clamp(290px, 38vw, 520px);
+  height: auto;
+}
+
+.mech-gears-tr {
+  right: -64px;
+  top: 48px;
+  width: clamp(200px, 26vw, 340px);
+  height: auto;
+}
+
+.mech-gear-path {
+  fill: var(--blueprint-fill);
+  stroke: var(--blueprint-stroke);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.mech-gear-path-2 {
+  fill: var(--blueprint-fill-2);
+  stroke: var(--blueprint-stroke-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.mech-ring {
+  fill: none;
+  stroke: var(--blueprint-stroke);
+  stroke-width: 1.2;
+}
+
+.mech-ring-2 {
+  fill: none;
+  stroke: var(--blueprint-stroke-2);
+  stroke-width: 1.2;
+}
+
+.mech-ring-dashed {
+  fill: none;
+  stroke: var(--blueprint-stroke);
+  stroke-width: 1.1;
+  stroke-dasharray: 6 5;
+}
+
+.mech-ring-dashed-2 {
+  fill: none;
+  stroke: var(--blueprint-stroke-2);
+  stroke-width: 1.1;
+  stroke-dasharray: 5 4;
+}
+
+.mech-hole {
+  fill: var(--bg);
+  stroke: var(--blueprint-stroke);
+  stroke-width: 1.2;
+}
+
+.mech-hole-2 {
+  fill: var(--bg);
+  stroke: var(--blueprint-stroke-2);
+  stroke-width: 1.2;
+}
+
+.mech-axis {
+  stroke: var(--blueprint-stroke);
+  stroke-width: 0.9;
+  stroke-dasharray: 12 4 2 4;
+}
+
+.mech-label {
+  fill: var(--blueprint-stroke);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.mech-spin-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mechSpinCW 54s linear infinite;
+}
+
+.mech-spin-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mechSpinCCW 36s linear infinite;
+}
+
+.mech-spin-slow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mechSpinCW 42s linear infinite;
+}
+
+@keyframes mechSpinCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes mechSpinCCW {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+
+/* Corner blueprint drafting ticks */
+.mech-corner {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border-color: var(--blueprint-stroke);
+  border-style: solid;
+  opacity: 0.8;
+}
+
+.mech-corner-tl { top: 88px; left: 20px; border-width: 1.5px 0 0 1.5px; }
+.mech-corner-br { bottom: 20px; right: 20px; border-width: 0 1.5px 1.5px 0; }
 
 img {
   max-width: 100%;
@@ -131,7 +299,9 @@ code {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--bg);
+  background-color: var(--bg-header);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border);
   transition: background-color var(--transition), border-color var(--transition);
 }
@@ -300,13 +470,8 @@ html[data-theme="dark"] .toggle-icon {
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(ellipse 60% 55% at 80% 10%, var(--accent-soft), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 15% 20%, var(--accent-2-soft), transparent 70%),
-    linear-gradient(to left, var(--grid-line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-  background-size: auto, auto, 42px 42px, 42px 42px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+    radial-gradient(ellipse 60% 55% at 78% 14%, var(--accent-soft), transparent 72%),
+    radial-gradient(ellipse 50% 45% at 18% 24%, var(--accent-2-soft), transparent 72%);
   pointer-events: none;
 }
 
@@ -414,7 +579,9 @@ html[data-theme="dark"] .toggle-icon {
 
 /* Hero Summary Card */
 .hero-card {
-  background: var(--bg);
+  background: var(--bg-card);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
@@ -579,7 +746,9 @@ html[data-theme="dark"] .toggle-icon {
 .facts-panel {
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--surface-card);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   overflow: hidden;
   transition: background-color var(--transition), border-color var(--transition);
 }
@@ -623,7 +792,9 @@ html[data-theme="dark"] .toggle-icon {
   padding: 28px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--bg-card);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   box-shadow: var(--card-shadow);
   transition: border-color var(--transition), background-color var(--transition), transform 180ms ease, box-shadow var(--transition);
 }
@@ -634,7 +805,7 @@ html[data-theme="dark"] .toggle-icon {
 }
 
 .card-featured {
-  background: var(--surface);
+  background: var(--surface-card);
   border-top: 3px solid var(--accent-2);
 }
 
@@ -704,7 +875,9 @@ html[data-theme="dark"] .toggle-icon {
   padding: 26px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--bg-card);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   box-shadow: var(--card-shadow);
   transition: border-color var(--transition), background-color var(--transition), transform 180ms ease;
 }
@@ -790,7 +963,9 @@ html[data-theme="dark"] .avatar {
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
-  background: var(--bg);
+  background: var(--bg-card);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   box-shadow: var(--card-shadow);
   transition: background-color var(--transition), border-color var(--transition), transform 180ms ease;
 }
@@ -892,7 +1067,9 @@ html[data-theme="dark"] .avatar {
   padding: 32px 36px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--surface-card);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   transition: background-color var(--transition), border-color var(--transition);
 }
 
@@ -1137,7 +1314,9 @@ html[data-theme="dark"] .avatar {
   margin-inline: auto;
   padding: 44px 36px;
   text-align: center;
-  background: var(--bg);
+  background: var(--bg-card);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   border-top: 4px solid var(--accent);
   border-radius: var(--radius);
@@ -1370,6 +1549,22 @@ html[data-theme="dark"] .avatar {
     font-size: 12px;
   }
 
+  .mech-gears-bl {
+    left: -95px;
+    bottom: -75px;
+    width: 260px;
+  }
+
+  .mech-gears-tr {
+    right: -75px;
+    top: 56px;
+    width: 185px;
+  }
+
+  .mech-corner {
+    display: none;
+  }
+
   .hero-photo-frame {
     width: 136px;
   }
@@ -1379,6 +1574,12 @@ html[data-theme="dark"] .avatar {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .mech-spin-cw,
+  .mech-spin-ccw,
+  .mech-spin-slow {
+    animation: none !important;
   }
 
   *,
@@ -1396,6 +1597,7 @@ html[data-theme="dark"] .avatar {
   .contact-card-actions,
   .contact-box,
   .hero-grid-bg,
+  .mech-bg,
   .font-widget,
   .toast {
     display: none !important;

@@ -12,9 +12,57 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
+  <!-- Mechanical Engineering Blueprint Background -->
+  <div class="mech-bg" aria-hidden="true">
+    <span class="mech-corner mech-corner-tl"></span>
+    <span class="mech-corner mech-corner-br"></span>
+    <svg class="mech-svg mech-gears-bl" viewBox="-150 -150 470 300" xmlns="http://www.w3.org/2000/svg">
+      <line class="mech-axis" x1="-138" y1="0" x2="288" y2="0" />
+      <line class="mech-axis" x1="0" y1="-138" x2="0" y2="138" />
+      <line class="mech-axis" x1="181.5" y1="-102" x2="181.5" y2="102" />
+      <circle class="mech-ring-dashed" cx="0" cy="0" r="109" />
+      <circle class="mech-ring-dashed-2" cx="181.5" cy="0" r="72.5" />
+      <g class="mech-spin-cw">
+        <path class="mech-gear-path" d="M 100,0 L 99.5,9.8 L 117,15.4 L 115.2,25.5 L 96.9,24.9 L 94,34.2 L 90.2,43.2 L 104.7,54.5 L 99.5,63.4 L 82.5,56.5 L 76.6,64.3 L 70,71.4 L 79.7,87 L 71.8,93.6 L 58.2,81.3 L 50,86.6 L 41.3,91.1 L 45.2,109 L 35.5,112.5 L 26.9,96.3 L 17.4,98.5 L 7.7,99.7 L 5.1,117.9 L -5.1,117.9 L -7.7,99.7 L -17.4,98.5 L -26.9,96.3 L -35.5,112.5 L -45.2,109 L -41.3,91.1 L -50,86.6 L -58.2,81.3 L -71.8,93.6 L -79.7,87 L -70,71.4 L -76.6,64.3 L -82.5,56.5 L -99.5,63.4 L -104.7,54.5 L -90.2,43.2 L -94,34.2 L -96.9,24.9 L -115.2,25.5 L -117,15.4 L -99.5,9.8 L -100,0 L -99.5,-9.8 L -117,-15.4 L -115.2,-25.5 L -96.9,-24.9 L -94,-34.2 L -90.2,-43.2 L -104.7,-54.5 L -99.5,-63.4 L -82.5,-56.5 L -76.6,-64.3 L -70,-71.4 L -79.7,-87 L -71.8,-93.6 L -58.2,-81.3 L -50,-86.6 L -41.3,-91.1 L -45.2,-109 L -35.5,-112.5 L -26.9,-96.3 L -17.4,-98.5 L -7.7,-99.7 L -5.1,-117.9 L 5.1,-117.9 L 7.7,-99.7 L 17.4,-98.5 L 26.9,-96.3 L 35.5,-112.5 L 45.2,-109 L 41.3,-91.1 L 50,-86.6 L 58.2,-81.3 L 71.8,-93.6 L 79.7,-87 L 70,-71.4 L 76.6,-64.3 L 82.5,-56.5 L 99.5,-63.4 L 104.7,-54.5 L 90.2,-43.2 L 94,-34.2 L 96.9,-24.9 L 115.2,-25.5 L 117,-15.4 L 99.5,-9.8 Z" />
+        <circle class="mech-ring" cx="0" cy="0" r="86" />
+        <circle class="mech-hole" cx="58" cy="0" r="15.5" />
+        <circle class="mech-hole" cx="29" cy="50.2" r="15.5" />
+        <circle class="mech-hole" cx="-29" cy="50.2" r="15.5" />
+        <circle class="mech-hole" cx="-58" cy="0" r="15.5" />
+        <circle class="mech-hole" cx="-29" cy="-50.2" r="15.5" />
+        <circle class="mech-hole" cx="29" cy="-50.2" r="15.5" />
+        <circle class="mech-ring" cx="0" cy="0" r="27" />
+        <circle class="mech-hole" cx="0" cy="0" r="12" />
+      </g>
+      <g transform="translate(181.5, 0) rotate(-15)">
+        <g class="mech-spin-ccw">
+          <path class="mech-gear-path-2" d="M 65,0 L 64.3,9.3 L 78.5,15.4 L 75.7,25.9 L 60.4,24.1 L 56.3,32.5 L 51,40.2 L 60.3,52.6 L 52.6,60.3 L 40.2,51 L 32.5,56.3 L 24.1,60.4 L 25.9,75.7 L 15.4,78.5 L 9.3,64.3 L 0,65 L -9.3,64.3 L -15.4,78.5 L -25.9,75.7 L -24.1,60.4 L -32.5,56.3 L -40.2,51 L -52.6,60.3 L -60.3,52.6 L -51,40.2 L -56.3,32.5 L -60.4,24.1 L -75.7,25.9 L -78.5,15.4 L -64.3,9.3 L -65,0 L -64.3,-9.3 L -78.5,-15.4 L -75.7,-25.9 L -60.4,-24.1 L -56.3,-32.5 L -51,-40.2 L -60.3,-52.6 L -52.6,-60.3 L -40.2,-51 L -32.5,-56.3 L -24.1,-60.4 L -25.9,-75.7 L -15.4,-78.5 L -9.3,-64.3 L 0,-65 L 9.3,-64.3 L 15.4,-78.5 L 25.9,-75.7 L 24.1,-60.4 L 32.5,-56.3 L 40.2,-51 L 52.6,-60.3 L 60.3,-52.6 L 51,-40.2 L 56.3,-32.5 L 60.4,-24.1 L 75.7,-25.9 L 78.5,-15.4 L 64.3,-9.3 Z" />
+          <circle class="mech-ring-2" cx="0" cy="0" r="53" />
+          <circle class="mech-hole-2" cx="35.5" cy="0" r="10.5" />
+          <circle class="mech-hole-2" cx="0" cy="35.5" r="10.5" />
+          <circle class="mech-hole-2" cx="-35.5" cy="0" r="10.5" />
+          <circle class="mech-hole-2" cx="0" cy="-35.5" r="10.5" />
+          <circle class="mech-ring-2" cx="0" cy="0" r="18" />
+          <circle class="mech-hole-2" cx="0" cy="0" r="8" />
+        </g>
+      </g>
+    </svg>
+    <svg class="mech-svg mech-gears-tr" viewBox="-150 -150 300 300" xmlns="http://www.w3.org/2000/svg">
+      <circle class="mech-ring" cx="0" cy="0" r="134" />
+      <circle class="mech-ring-dashed-2" cx="0" cy="0" r="118" />
+      <line class="mech-axis" x1="-144" y1="0" x2="144" y2="0" />
+      <line class="mech-axis" x1="0" y1="-144" x2="0" y2="144" />
+      <g class="mech-spin-slow">
+        <path class="mech-gear-path" d="M 44,0 L 43.4,7.4 L 54.5,12.7 L 51.6,21.8 L 39.5,19.5 L 35.6,25.9 L 30.7,31.5 L 36.6,42.4 L 29,47.9 L 20.5,39 L 13.6,41.8 L 6.3,43.5 L 4.7,55.8 L -4.7,55.8 L -6.3,43.5 L -13.6,41.8 L -20.5,39 L -29,47.9 L -36.6,42.4 L -30.7,31.5 L -35.6,25.9 L -39.5,19.5 L -51.6,21.8 L -54.5,12.7 L -43.4,7.4 L -44,0 L -43.4,-7.4 L -54.5,-12.7 L -51.6,-21.8 L -39.5,-19.5 L -35.6,-25.9 L -30.7,-31.5 L -36.6,-42.4 L -29,-47.9 L -20.5,-39 L -13.6,-41.8 L -6.3,-43.5 L -4.7,-55.8 L 4.7,-55.8 L 6.3,-43.5 L 13.6,-41.8 L 20.5,-39 L 29,-47.9 L 36.6,-42.4 L 30.7,-31.5 L 35.6,-25.9 L 39.5,-19.5 L 51.6,-21.8 L 54.5,-12.7 L 43.4,-7.4 Z" />
+        <circle class="mech-ring-dashed" cx="0" cy="0" r="50" />
+        <circle class="mech-ring" cx="0" cy="0" r="34" />
+        <circle class="mech-hole" cx="0" cy="0" r="7" />
+      </g>
+    </svg>
+  </div>
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="العودة إلى الموقع الرئيسي">
@@ -116,6 +164,6 @@
     </button>
   </div>
 
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
